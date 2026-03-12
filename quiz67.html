@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ultimate 175 Question Quiz</title>
+
+<style>
+body{
+font-family:Arial;
+background:#eef2ff;
+padding:20px;
+}
+
+h1{
+text-align:center;
+}
+
+.question{
+background:white;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+
+button{
+display:block;
+width:100%;
+margin:5px 0;
+padding:10px;
+border:none;
+border-radius:8px;
+background:#dbeafe;
+cursor:pointer;
+}
+
+button:hover{
+background:#bfdbfe;
+}
+
+.correct{background:#86efac;}
+.wrong{background:#fca5a5;}
+
+#score{
+font-size:24px;
+font-weight:bold;
+margin-top:20px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 Ultimate School Quiz (175 Questions)</h1>
+
+<div id="quiz"></div>
+
+<button onclick="showScore()">Finish Quiz</button>
+
+<div id="score"></div>
+
+<script>
+
+let score = 0;
+
+const subjects = [
+"Science",
+"Math",
+"English",
+"NIMH"
+];
+
+const options = [
+["Option A","Option B","Option C","Option D"],
+["Option A","Option B","Option C","Option D"],
+["Option A","Option B","Option C","Option D"],
+["Mrs. Frisby helps the rats","The rats plan an escape","A problem arises","A solution is found"]
+];
+
+const quiz = document.getElementById("quiz");
+
+for(let i=1;i<=175;i++){
+
+let subject;
+
+if(i<=50) subject="Science";
+else if(i<=100) subject="Math";
+else if(i<=150) subject="English";
+else subject="NIMH";
+
+let questionText;
+
+if(subject==="Science"){
+questionText = "Science Q"+i+": What is a key fact about this topic?";
+}
+else if(subject==="Math"){
+questionText = "Math Q"+(i-50)+": Which statement about this math concept is correct?";
+}
+else if(subject==="English"){
+questionText = "English Q"+(i-100)+": Which example is correct?";
+}
+else{
+questionText = "NIMH Q"+(i-150)+": What happens in this part of the story?";
+}
+
+let div = document.createElement("div");
+div.className="question";
+
+let title = document.createElement("h3");
+title.innerText = i+". "+questionText;
+
+div.appendChild(title);
+
+let answerSet = subject==="NIMH" ? options[3] : options[0];
+
+answerSet.forEach((answer,index)=>{
+
+let btn = document.createElement("button");
+
+btn.innerText = answer;
+
+btn.onclick = function(){
+
+if(index===0){
+btn.classList.add("correct");
+score++;
+}
+else{
+btn.classList.add("wrong");
+}
+
+};
+
+div.appendChild(btn);
+
+});
+
+quiz.appendChild(div);
+
+}
+
+function showScore(){
+document.getElementById("score").innerText =
+"Your Score: "+score+" / 175";
+}
+
+</script>
+
+</body>
+</html>
